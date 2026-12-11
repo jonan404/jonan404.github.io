@@ -7,14 +7,14 @@
     <script>try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
     <title>Projects | Jonan Johnson</title>
     <meta name="description"
-        content="Selected projects by Jonan Johnson, a verification-gated RAG system, an ML vs LLM churn benchmark, and a multi-agent mental wellness assistant.">
+        content="Selected projects by Jonan Johnson, a verification-gated RAG system, an ML vs LLM churn benchmark, a multi-agent mental wellness assistant, and an on-demand LLM inference gateway.">
     <link rel="canonical" href="https://jonan404.github.io/projects.html">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jonan404.github.io/projects.html">
     <meta property="og:title" content="Projects | Jonan Johnson">
     <meta property="og:description"
-        content="A verification-gated RAG system, an ML vs LLM churn benchmark, and a multi-agent mental wellness assistant.">
+        content="A verification-gated RAG system, an ML vs LLM churn benchmark, a multi-agent mental wellness assistant, and an on-demand LLM inference gateway.">
     <meta property="og:image" content="https://jonan404.github.io/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://jonan404.github.io/og.png">
@@ -147,6 +147,35 @@
                         </div>
                         <div class="project-meta">
                             <span class="project-status">SIH 2025 · Private Repo</span>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-index">Project 04</div>
+                        <div class="project-body">
+                            <h2 class="project-title">On Demand LLM Gateway</h2>
+                            <p class="project-desc">
+                                A self-hosted, cost-conscious LLM serving platform for running personal GPU inference
+                                without paying for idle compute. A FastAPI gateway streams chat completions over SSE,
+                                with SQLite-backed conversations, sliding-window context management, API key rotation
+                                and multi-model support on a vLLM worker image. A worker lifecycle state machine
+                                (IDLE → STARTING → READY) with an exponential-backoff health poller detects cold starts,
+                                laying the groundwork for scale-to-zero. Backed by Prometheus/Grafana observability,
+                                GitHub Actions CI/CD, and a pytest suite covering state transitions, auth, persistence
+                                and streaming.
+                            </p>
+                            <ul class="tech-tags">
+                                <li>FastAPI</li>
+                                <li>vLLM</li>
+                                <li>SSE Streaming</li>
+                                <li>Prometheus</li>
+                                <li>GitHub Actions</li>
+                            </ul>
+                        </div>
+                        <div class="project-meta">
+                            <a class="project-link" href="https://github.com/jonan19/OnDemand_LLM_Gateway"
+                                target="_blank" rel="noopener">View Source →</a>
+                            <span class="project-status">Complete</span>
                         </div>
                     </article>
 
