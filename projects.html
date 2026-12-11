@@ -157,16 +157,19 @@
                             <p class="project-desc">
                                 A self-hosted, cost-conscious LLM serving platform for running personal GPU inference
                                 without paying for idle compute. A FastAPI gateway streams chat completions over SSE,
-                                with SQLite-backed conversations, sliding-window context management, API key rotation
-                                and multi-model support on a vLLM worker image. A worker lifecycle state machine
-                                (IDLE → STARTING → READY) with an exponential-backoff health poller detects cold starts,
-                                laying the groundwork for scale-to-zero. Backed by Prometheus/Grafana observability,
-                                GitHub Actions CI/CD, and a pytest suite covering state transitions, auth, persistence
-                                and streaming.
+                                with SQLite-backed conversations, sliding-window context management, API key rotation,
+                                and multi-model routing across llama.cpp workers (a vLLM worker image is also written
+                                but unbuilt). In practice the GPU worker runs on a free Kaggle GPU session exposed via a
+                                Cloudflare tunnel; a worker-lifecycle state machine (IDLE → STARTING → READY) with an
+                                exponential-backoff health poller and a cloud-provisioning abstraction (tested against a
+                                mock RunPod API) are built and tested as groundwork for automated scale-to-zero, not yet
+                                the live deployment path. Backed by Prometheus-format metrics, a test-validated Grafana
+                                dashboard, GitHub Actions CI/CD, and a 328-test pytest suite covering state transitions,
+                                auth, persistence and streaming.
                             </p>
                             <ul class="tech-tags">
                                 <li>FastAPI</li>
-                                <li>vLLM</li>
+                                <li>llama.cpp</li>
                                 <li>SSE Streaming</li>
                                 <li>Prometheus</li>
                                 <li>GitHub Actions</li>
